@@ -28,7 +28,7 @@ HTML · CSS · JavaScript · Supabase. No necesita compilarse.
 | `sedeMapa`, `videoRecinto` | El punto exacto del mapa y el video del recinto (archivo MP4 o YouTube). |
 | `portada` | La imagen que entregue el área de diseño. Vacía, se usa la portada provisional. |
 | `redes` | El enlace del pie. |
-| `lealitPase` | Enciende el botón «Agregar a mi Wallet» y hace que el QR del pase lo lea el personal con Lealit. Ver [Conexión con Lealit](#conexión-con-lealit). |
+| `lealitPase` | Enciende los botones de Apple Wallet y Google Wallet y hace que el QR del pase lo lea el personal con Lealit. Ver [Conexión con Lealit](#conexión-con-lealit). |
 | `camara` | `true` enciende la cámara de los invitados, el álbum y su parte del aviso de privacidad. |
 
 ## Reglas del registro
@@ -45,7 +45,7 @@ La fecha límite va en dos lugares: `fechaLimite` en `config.js` (lo que se ve) 
 
 ## Conexión con Lealit
 
-Al terminar el registro, la persona abre su pase en Lealit y lo guarda en Apple Wallet o Google Wallet. En la entrada, el personal escanea ese mismo QR y ve quién llega, con quién viene y quién necesita lugar accesible.
+Al terminar el registro, la persona toca el botón de su Wallet y su pase se abre ahí mismo, listo para agregarse. No hay que guardar ninguna imagen. Quien no usa Wallet abre su pase en «Ver mi pase sin Wallet». En la entrada, el personal escanea ese mismo QR y ve quién llega, con quién viene y quién necesita lugar accesible.
 
 **Qué recibe Lealit:** el nombre de cada persona, quién es acompañante de quién y quién necesita lugar accesible. No recibe la matrícula ni el posgrado. El QR lleva una clave al azar, sin datos de la persona.
 
