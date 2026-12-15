@@ -372,6 +372,11 @@
     caja.innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="Código QR de acceso"><path d="' + d + '"/></svg>';
   }
 
+  // Cada aparato ve solo la Wallet que puede usar; desde la computadora también se pasa al celular con el código
+  const esApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  $('wallet-apple').hidden = !esApple && !/Macintosh/.test(navigator.userAgent);
+  $('wallet-google').hidden = esApple;
+
   // ---------- Pantalla ----------
   const texto = (id, t) => { $(id).textContent = t; };
   const conCuantos = () => 'Con ' + (state.companions === 1 ? '1 acompañante' : state.companions + ' acompañantes');
@@ -438,13 +443,14 @@
       texto('listo-titulo', fin === 'evento' ? '¡Gracias por venir, ' + p.name.split(' ')[0] + '!' : '¡Listo, ' + p.name.split(' ')[0] + '! Dejaste huella');
       texto('listo-texto', fin === 'evento' ? 'Este fue tu pase para la Clausura de Posgrados 2027.'
         : (personas === 1 ? 'Tu pase es para 1 persona.' : 'Tu pase es para ' + personas + ' personas.')
-          + (sinCodigo() ? ' Tu código QR está en el celular o la computadora donde te registraste. Si ya no lo tienes, en la entrada te buscamos por tu nombre.' : ' Guárdalo y muéstralo en la entrada.'));
+          + (sinCodigo() ? ' Tu código QR está en el celular o la computadora donde te registraste. Si ya no lo tienes, en la entrada te buscamos por tu nombre.' : (enlacePase() ? ' Agrégalo a tu Wallet y muéstralo en la entrada.' : ' Muéstralo en la entrada. Si cierras la página, vuelve a buscar tu matrícula aquí.')));
       const url = enlacePase();
       $('wallet').hidden = $('wallet-nota').hidden = !url || fin === 'evento';
-      if (url) $('wallet').href = url;
-      $('guardar-pase').hidden = sinCodigo();
-      $('guardar-pase').classList.toggle('boton--claro', !!url);
-      $('guardar-pase').classList.toggle('boton--marino', !url);
+      if (url) {
+        $('wallet-apple').href = url + '?wallet=apple';
+        $('wallet-google').href = url + '?wallet=google';
+        $('wallet-web').href = url;
+      }
     }
 
     // Pase
@@ -631,87 +637,6 @@
       if (s < 3200) requestAnimationFrame(cuadro); else c.remove();
     })(t0);
   }
-
-  // ---------- Guardar el pase como imagen ----------
-  const cargarImagen = (src) => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
-  async function imagenDelPase() {
-    const W = 1080, H = 1800, M = 90;
-    const [logo, brocado, serpiente, accesible] = await Promise.all(['assets/logo-secim.png', 'assets/brocado.svg', 'assets/serpiente.png', 'assets/accesible.svg'].map(cargarImagen));
-    await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Archivo'), document.fonts.load('400 40px Archivo')]);
-    const c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    const g = c.getContext('2d');
-    // Escribe con saltos de línea y devuelve la altura siguiente; SIGNO dibuja el símbolo de accesibilidad
-    const SIGNO = '\u267F';
-    const escribir = (t, y, fuente, color, alto) => {
-      g.font = fuente; g.fillStyle = color;
-      const px = +fuente.match(/(\d+)px/)[1], espacio = g.measureText(' ').width;
-      let x = M;
-      for (const w of String(t).split(' ')) {
-        const ancho = w === SIGNO ? px * 1.06 : g.measureText(w).width;
-        if (x > M && x + ancho > W - M) { x = M; y += alto; }
-        if (w === SIGNO) g.drawImage(accesible, x, y - px * 0.9, ancho, ancho);
-        else g.fillText(w, x, y);
-        x += ancho + espacio;
-      }
-      return y + alto;
-    };
-    g.fillStyle = '#000054'; g.fillRect(0, 0, W, H);
-    g.globalAlpha = 0.13; g.drawImage(serpiente, 700, 420, 470, 791); g.globalAlpha = 1;
-    g.drawImage(logo, M, 70, 234, 140);
-    g.font = '700 40px Archivo'; g.fillStyle = '#FCBF00'; g.textAlign = 'right';
-    g.fillText('Pase de acceso', W - M, 155); g.textAlign = 'left';
-    g.fillStyle = '#000038'; g.fillRect(0, 260, W, 108);
-    for (let x = -108; x < W; x += 216) g.drawImage(brocado, x, 260, 216, 108);
-    let y = escribir('Se gradúa', 450, '400 36px Archivo', '#D3D6F7', 88);
-    y = escribir(state.person.name.toUpperCase() + ($('me-access').checked ? ' ' + SIGNO : ''), y + 6, '400 84px Anton', '#FFFFFF', 98);
-    y = escribir(state.person.prog, y - 20, '400 36px Archivo', '#D3D6F7', 48) + 24;
-    const datos = [['Fecha', '16 may 2027'], C.horaRegistro && ['Llegada', C.horaRegistro], C.horaInicio && ['Inicio', C.horaInicio], ['Salón', 'Yaxchilán'], ['Personas', String(1 + state.companions)]].filter(Boolean);
-    const hueco = datos.length > 3 ? 34 : 64, minimo = datos.length > 3 ? 100 : 130;
-    let x = M;
-    datos.forEach(([a, b]) => {
-      g.font = '400 32px Archivo'; g.fillStyle = '#D3D6F7'; g.fillText(a, x, y);
-      g.font = '700 42px Archivo'; g.fillStyle = '#FFFFFF'; g.fillText(b, x, y + 50);
-      x += Math.max(g.measureText(b).width, minimo) + hueco;
-    });
-    y += 124;
-    const names = activeGuests().filter((a) => a.name.value.trim()).map((a) => (a.access.checked ? SIGNO + ' ' : '') + a.name.value.trim());
-    if (state.ajeno && state.companions) escribir(conCuantos(), y, '400 36px Archivo', '#FFFFFF', 48);
-    else if (names.length) y = escribir('Con ' + names.join(', '), y, '400 36px Archivo', '#FFFFFF', 48);
-    if (anyAccess()) escribir(SIGNO + ' Con lugar accesible', y + 14, '700 36px Archivo', '#FCBF00', 48);
-    const base = 1290;
-    g.fillStyle = '#FFFFFF'; g.fillRect(0, base, W, H - base);
-    g.fillStyle = '#000054';
-    for (const bx of [0, W]) { g.beginPath(); g.arc(bx, base, 36, 0, Math.PI * 2); g.fill(); }
-    for (let d = 70; d < W - 60; d += 26) { g.beginPath(); g.arc(d, base, 5, 0, Math.PI * 2); g.fillStyle = '#C3C5E2'; g.fill(); }
-    const q = matrizQr(), n = q.getModuleCount(), lado = Math.floor(380 / n);
-    g.fillStyle = '#000054';
-    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(M + k * lado, base + 65 + r * lado, lado, lado);
-    const tx = M + n * lado + 56;
-    g.font = '700 42px Archivo'; g.fillStyle = '#08083F'; g.fillText(state.person.mat, tx, base + 190);
-    g.font = '400 34px Archivo'; g.fillStyle = '#45467A';
-    ['Muéstralo en la entrada.', 'Centro de Convenciones,', 'Tuxtla Gutiérrez'].forEach((t, i) => g.fillText(t, tx, base + 250 + i * 48));
-    if (C.prueba) { g.font = '700 34px Archivo'; g.fillStyle = '#E0246E'; g.fillText('PASE DE PRUEBA', tx, base + 410); }
-    return new Promise((ok) => c.toBlob(ok, 'image/png'));
-  }
-  $('guardar-pase').addEventListener('click', async () => {
-    const b = $('guardar-pase');
-    b.disabled = true;
-    try {
-      const blob = await imagenDelPase();
-      const nombre = 'pase-clausura-secim-' + state.person.mat + '.png';
-      const archivo = new File([blob], nombre, { type: 'image/png' });
-      // En el celular abre el menú para guardarlo en Fotos o mandarlo por WhatsApp
-      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [archivo] })) {
-        await navigator.share({ files: [archivo], title: 'Mi pase de la clausura' }).catch(() => {});
-      } else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = nombre; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      }
-    } catch (e) { texto('listo-texto', 'No pudimos crear la imagen. Toma una captura de pantalla de tu pase.'); }
-    b.disabled = false;
-  });
 
   // El pase se inclina con el cursor
   if (!quieto && matchMedia('(hover: hover)').matches) {
