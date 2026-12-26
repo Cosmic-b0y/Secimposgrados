@@ -54,7 +54,7 @@
   $$('.carril li').forEach((li, i) => li.style.setProperty('--i', i % 4));
 
   // ---------- Partículas ----------
-  const COLORES = ['#FCBF00', '#E0246E', '#12A594', '#F6A000', '#FFFFFF'];
+  const COLORES = ['#FCBF00', '#5B8CFF', '#19B5B0', '#FFE27A', '#FFFFFF'];
   const azar = (a, b) => a + Math.random() * (b - a);
   // d = cuánto tiempo pasó, en cuadros de 60 Hz: así se mueve igual en cualquier pantalla
   const TIPOS = {
@@ -108,17 +108,6 @@
       nace: (w, h, p) => ({ x: azar(w * .3, w), y: p ? azar(0, h) : azar(h * .2, h * .9), vx: azar(-1.5, -.2), vy: azar(-.5, .7), t: azar(.7, 2.6), v: azar(60, 220) }),
       fuera: (p, w, h) => p.v < 0 || p.y > h,
       pinta: (c, p, t, d) => { p.x += p.vx * d; p.y += p.vy * d; p.v -= d; c.globalAlpha = Math.min(.6, p.v / 120); c.fillStyle = '#EAFBFF'; c.beginPath(); c.arc(p.x, p.y, p.t, 0, 7); c.fill(); }
-    },
-    vapor: {
-      n: 26,
-      nace: (w, h, p) => ({ x: azar(w * .56, w * .98), y: p ? azar(h * .3, h * .68) : h * .68, vy: azar(.35, .9), t: azar(12, 26), f: azar(0, 6), v: p ? azar(0, 1) : 0 }),
-      fuera: (p) => p.v >= 1,
-      pinta: (c, p, t, d) => {
-        p.v += .0045 * d; p.y -= p.vy * d; p.x += Math.sin(t / 900 + p.f) * .5 * d;
-        const r = p.t * (1 + p.v * 1.8); c.globalAlpha = .2 * Math.sin(Math.min(1, p.v) * Math.PI); c.translate(p.x, p.y);
-        const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)');
-        c.fillStyle = g; c.fillRect(-r, -r, r * 2, r * 2);
-      }
     },
     luciernagas: {
       n: 30,
@@ -355,9 +344,9 @@
     return { posar: (nombre) => { i = Math.max(0, orden.indexOf(nombre)); if (aLaVista) posar(nombre); } };
   }
   if ($$('.garra__pose', $('portada-garra')).length) turnar($('portada-garra'), ['festeja', 'diploma'], 8800);
-  const dudas = turnar($('garra-dudas'), ['diploma', 'festeja', 'birrete', 'carpeta'], 5600);
+  const dudas = turnar($('garra-dudas'), ['diploma', 'festeja', 'carpeta'], 5600);
   // Al abrir una pregunta, Garra te mira
-  $$('.dudas details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) dudas.posar('birrete'); }));
+  $$('.dudas details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) dudas.posar('carpeta'); }));
 
   // ---------- Video del recinto: se reproduce solo, sin sonido y en bucle, mientras está a la vista ----------
   function ponerVideo(origen) {

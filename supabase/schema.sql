@@ -1,5 +1,5 @@
 -- =====================================================================
--- Clausura de Posgrados SECIM 2027 · base de datos en Supabase
+-- Ceremonia de Graduación SECIM 2027 · base de datos en Supabase
 -- Cómo usarlo: Supabase > SQL Editor > New query > pega todo > Run.
 -- Se puede volver a ejecutar sin perder datos.
 --
@@ -22,7 +22,9 @@ create table if not exists public.ajustes (
   revelar_en  timestamptz not null default '2027-05-16 13:00:00-06'  -- cuándo se abre el álbum
 );
 -- Horario y tope de la cámara: fuera de este horario o con el tope lleno no se aceptan fotos
-alter table public.ajustes add column if not exists fotos_desde timestamptz not null default '2027-05-16 08:00:00-06';
+alter table public.ajustes add column if not exists fotos_desde timestamptz not null default '2027-05-16 10:00:00-06';
+alter table public.ajustes alter column fotos_desde set default '2027-05-16 10:00:00-06';
+update public.ajustes set fotos_desde = '2027-05-16 10:00:00-06' where fotos_desde = '2027-05-16 08:00:00-06';
 alter table public.ajustes add column if not exists fotos_hasta timestamptz not null default '2027-05-16 14:00:00-06';
 alter table public.ajustes add column if not exists fotos_max   int         not null default 3000;
 -- Último día para registrarse (vacío = sin límite). Ejemplo: update public.ajustes set confirmar_hasta = '2027-04-30';

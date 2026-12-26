@@ -1,4 +1,4 @@
-// Cámara desechable y álbum de la clausura. Los datos del evento están en config.js.
+// Cámara desechable y álbum de la graduación. Los datos del evento están en config.js.
 (function () {
   'use strict';
 
@@ -8,7 +8,7 @@
   const pad = (n) => String(n).padStart(2, '0');
   const params = new URLSearchParams(location.search);
 
-  // ---------- Fotos: cámara desechable de la clausura ----------
+  // ---------- Fotos: cámara desechable de la graduación ----------
   // Local: fotos guardadas en el celular (IndexedDB). Sin base de datos es el álbum de prueba;
   // con base de datos sirve de cola: si falla la señal, la foto espera aquí y se sube después.
   const Local = (() => {
@@ -145,7 +145,7 @@
 
   // Horario de la cámara. Con base de datos lo manda estado_evento y es el servidor quien lo hace cumplir;
   // aquí solo se avisa. Para probarla antes del evento en la computadora, abre la página con ?camara.
-  let CAM_DESDE = Date.parse('2027-05-16T08:00:00-06:00');
+  let CAM_DESDE = Date.parse('2027-05-16T10:00:00-06:00');
   let CAM_HASTA = Date.parse('2027-05-16T14:00:00-06:00');
   let camLlena = false;
   function camaraCerrada() {
