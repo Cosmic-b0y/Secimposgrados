@@ -213,25 +213,18 @@
     <div class="confirmar__pase">
       <article class="pase" id="pase" aria-label="Pase de acceso">
         <div class="pase__cara">
-          <img class="pase__serpiente" src="assets/serpiente.png" alt="" loading="lazy">
-          <div class="pase__alto"><img src="assets/logo-secim.png" alt="SECIM" width="900" height="539"><span>Pase de acceso</span></div>
-          <div class="pase__brocado"></div>
-          <p class="pase__rol">Se gradúa</p>
-          <p class="pase__nombre" id="pass-name">Tu nombre aquí</p>
-          <p class="pase__prog" id="pass-prog">Tu programa de posgrado</p>
+          <img class="pase__arte" src="assets/pase-garra-mini.webp" srcset="assets/pase-garra-mini.webp 716w, assets/pase-garra.webp 1074w" sizes="(max-width: 1000px) 400px, 460px" alt="Garra con toga azul, estola dorada, birrete y diploma saluda entre confeti" width="1074" height="1344" loading="lazy">
+          <div class="pase__alto"><img src="assets/logo-secim.png" alt="SECIM" width="900" height="539"><p><strong>16 mayo</strong>2027</p></div>
+          <div class="pase__qr" id="qr"><svg aria-hidden="true"><use href="#huella"/></svg></div>
+          <p class="pase__clave" id="qr-texto">Tu código QR aparece aquí al generar tu pase.</p>
           <dl class="pase__datos">
-            <div><dt>Fecha</dt><dd>16 may 2027</dd></div>
-            <div data-si="horaRegistro" hidden><dt>Llegada</dt><dd data-dato="horaRegistro"></dd></div>
-            <div data-si="horaInicio" hidden><dt>Inicio</dt><dd data-dato="horaInicio"></dd></div>
-            <div><dt>Salón</dt><dd>Palenque</dd></div>
+            <div><dt>Pase de</dt><dd class="pase__nombre" id="pass-name">Tu nombre aquí</dd></div>
             <div><dt>Personas</dt><dd id="pass-people">1</dd></div>
           </dl>
+          <p class="pase__prog" id="pass-prog">Tu programa de posgrado</p>
           <p class="pase__con" id="pass-guests" hidden></p>
           <p class="pase__acc" id="pass-access" hidden><img class="signo" src="assets/accesible.svg" alt="">Requiere asistencia</p>
-        </div>
-        <div class="pase__talon">
-          <div class="pase__qr" id="qr"><svg aria-hidden="true"><use href="#huella"/></svg></div>
-          <p id="qr-texto">Tu código QR aparece aquí al generar tu pase.</p>
+          <p class="pase__pie">Ceremonia de graduación · Salón Palenque</p>
         </div>
       </article>
     </div>
