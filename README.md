@@ -12,7 +12,7 @@ HTML · CSS · JavaScript · Supabase. No necesita compilarse.
 - `index.html`, `styles.css`, `app.js`: sitio principal (confirmación, pase, contador).
 - `movimiento.js`: animaciones de los textos, recorrido del programa, lugares y partículas. Se apagan solas si la persona pidió menos movimiento en su equipo.
 - `camara.js`: cámara desechable y álbum.
-- `aviso-de-privacidad.html`: aviso de privacidad (borrador, faltan los datos entre corchetes).
+- `aviso-de-privacidad.html`: aviso de privacidad con los datos oficiales de SECIM. Al pie lleva los créditos de las fotos.
 - `supabase/`: esquema SQL de la base de datos.
 - `assets/`: imágenes. En `assets/garra/` están las fotos de Garra graduado que entregó SECIM (1024 × 1536, fondo transparente) en piezas: `-cuerpo`, `-cabeza` y, donde hace falta, `-antebrazo`, `-manga` o `-delante`. En `assets/programa/` cada foto (900 × 1364) lleva `-fondo` y `-cabeza`; `foto.webp` va completa. Las piezas solo giran, no se deforman; sus ejes están en `styles.css`. `assets/vendor/qrcode.js` dibuja el QR (qrcode-generator, licencia MIT).
 
@@ -89,4 +89,4 @@ Matrículas de ejemplo: `RENAPS-0142` (Ana), `RENAPS-0217` (Luis) y `RENAPS-0309
 
 ## Créditos de las fotos
 
-*Búho en el ZooMAT* (CC BY-SA 4.0), *Catedral de San Cristóbal* (CC BY-SA 3.0), *Sima de las Cotorras* (CC BY-SA 3.0) y *Las chiapanecas* (CC BY-SA 4.0) vienen de Wikimedia Commons. Su licencia pide conservar el crédito que está en el pie de la página.
+*Búho en el ZooMAT* (CC BY-SA 4.0), *Catedral de San Cristóbal* (CC BY-SA 3.0), *Sima de las Cotorras* (CC BY-SA 3.0) y *Las chiapanecas* (CC BY-SA 4.0) vienen de Wikimedia Commons. Su licencia pide conservar el crédito, que está al pie del aviso de privacidad.
