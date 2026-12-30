@@ -1,4 +1,4 @@
-// Clausura de Posgrados SECIM 2027: confirmación, pase y navegación. Los datos del evento están en config.js.
+// Ceremonia de Graduación SECIM 2027: confirmación, pase y navegación. Los datos del evento están en config.js.
 (function () {
   'use strict';
 
@@ -41,20 +41,17 @@
     poner(h, C[h]);
     $$('[data-si="' + h + '"]').forEach((el) => { el.hidden = !C[h]; });
   });
-  poner('horas', [C.horaRegistro && 'Registro ' + C.horaRegistro, C.horaInicio && 'Inicio ' + C.horaInicio].filter(Boolean).map((h) => h.replace(/ /g, '\u00a0')).join(', ').replace(', Inicio', ', inicio'));
+  poner('horas', [C.horaRegistro && 'Recepción ' + C.horaRegistro, C.horaInicio && 'Inicio ' + C.horaInicio].filter(Boolean).map((h) => h.replace(/ /g, '\u00a0')).join(', ').replace(', Inicio', ', inicio'));
   poner('matricula', C.matriculaEjemplo);
   $('busca').placeholder = C.matriculaEjemplo;
 
-  // Itinerario: horarios, artista invitado, orden del día y negocios de comida
+  // Itinerario: horarios y artista invitado
   const crear = (tag, hijos, datos) => { const el = Object.assign(document.createElement(tag), datos); el.append(...[].concat(hijos || [])); return el; };
   $$('[data-horario]').forEach((el) => { el.textContent = C.horarios[el.dataset.horario] || (el.dataset.horario === '0' ? C.horaRegistro : ''); });
-  $('horario-nota').hidden = C.horarios.some(Boolean);
   if (C.artista.nombre) {
     $('artista').replaceChildren(crear('p', crear('strong', C.artista.nombre)), crear('p', C.artista.texto));
     if (C.artista.foto) $('artista').closest('.escena__faldon').before(crear('img', [], { className: 'escena__foto', src: C.artista.foto, alt: C.artista.nombre, loading: 'lazy' }));
   }
-  if (C.ordenDelDia.length) $('orden').replaceChildren(...C.ordenDelDia.map((x) => crear('li', x)));
-  if (C.comida.length) $('comida').replaceChildren(...C.comida.map((x) => crear('li', [crear('strong', x.nombre), x.que ? ': ' + x.que : ''])));
 
   // Sede: ubicación exacta
   if (C.sedeMapa) {
@@ -90,7 +87,7 @@
   function ponerWhatsapp(p) {
     if (!C.whatsapp) return;
     $$('[data-ws]').forEach((a) => {
-      const quien = p ? 'Hola, soy ' + p.name + ', matrícula ' + p.mat + '. ' : 'Hola, escribo por la clausura de posgrados. ';
+      const quien = p ? 'Hola, soy ' + p.name + ', matrícula ' + p.mat + '. ' : 'Hola, escribo por la ceremonia de graduación. ';
       const duda = a.dataset.ws;
       a.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(quien + duda.charAt(0).toUpperCase() + duda.slice(1));
       a.target = '_blank';
@@ -276,7 +273,7 @@
     irA(4);
   }
 
-  // Un bloque por acompañante: nombre y si prefiere un lugar accesible
+  // Un bloque por acompañante: nombre y si requiere asistencia
   const guests = [];
   for (let n = 1; n <= MAX_COMPANIONS; n++) {
     const box = document.createElement('div');
@@ -284,7 +281,7 @@
     box.innerHTML =
       '<label class="etiqueta" for="guest-name-' + n + '">Nombre completo del acompañante ' + n + '</label>' +
       '<input class="campo" id="guest-name-' + n + '" type="text" autocomplete="off" autocapitalize="words" maxlength="80">' +
-      '<label class="switch"><input type="checkbox"><img class="signo" src="assets/accesible.svg" alt="" width="46" height="46"><span>Prefiere un lugar accesible</span><span class="switch__ui" aria-hidden="true"></span></label>';
+      '<label class="switch"><input type="checkbox"><img class="signo" src="assets/accesible.svg" alt="" width="46" height="46"><span>Requiere asistencia</span><span class="switch__ui" aria-hidden="true"></span></label>';
     $('guest-list').append(box);
     const name = box.querySelector('.campo');
     const access = box.querySelector('[type="checkbox"]');
@@ -372,6 +369,11 @@
     caja.innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="Código QR de acceso"><path d="' + d + '"/></svg>';
   }
 
+  // Cada aparato ve solo la Wallet que puede usar; desde la computadora también se pasa al celular con el código
+  const esApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  $('wallet-apple').hidden = !esApple && !/Macintosh/.test(navigator.userAgent);
+  $('wallet-google').hidden = esApple;
+
   // ---------- Pantalla ----------
   const texto = (id, t) => { $(id).textContent = t; };
   const conCuantos = () => 'Con ' + (state.companions === 1 ? '1 acompañante' : state.companions + ' acompañantes');
@@ -392,8 +394,8 @@
     texto('soy-yo', registrado ? 'Ver mi pase' : 'Sí, soy yo');
     $('cierre').hidden = !fin;
     if (fin) {
-      texto('portada-bajada', fin === 'evento' ? 'La clausura ya se celebró. Gracias por dejar huella con nosotros.' : 'El registro ya cerró. Si confirmaste tu asistencia, aquí puedes ver tu pase.');
-      texto('cierre', fin === 'evento' ? 'La clausura ya se celebró. Gracias por dejar huella con nosotros. Si ya te habías registrado, aquí puedes ver tu pase.'
+      texto('portada-bajada', fin === 'evento' ? 'La ceremonia ya se celebró. Gracias por dejar huella con nosotros.' : 'El registro ya cerró. Si confirmaste tu asistencia, aquí puedes ver tu pase.');
+      texto('cierre', fin === 'evento' ? 'La ceremonia ya se celebró. Gracias por dejar huella con nosotros. Si ya te habías registrado, aquí puedes ver tu pase.'
         : 'El registro cerró el ' + fechaTexto(limite) + '. Si ya te habías registrado, aquí puedes ver tu pase. Si no, contacta a SECIM.');
     }
     if (p) {
@@ -416,7 +418,7 @@
         const li = document.createElement('li');
         li.innerHTML = '<svg aria-hidden="true"><use href="#huella"/></svg>';
         const div = document.createElement('div'), sm = document.createElement('small');
-        sm.textContent = rol + (acc ? ', con lugar accesible' : '');
+        sm.textContent = rol + (acc ? ', requiere asistencia' : '');
         div.append(nombre, sm);
         li.append(div);
         if (acc) li.append(signo());
@@ -436,31 +438,31 @@
 
     if (p && state.paso === 4) {
       texto('listo-titulo', fin === 'evento' ? '¡Gracias por venir, ' + p.name.split(' ')[0] + '!' : '¡Listo, ' + p.name.split(' ')[0] + '! Dejaste huella');
-      texto('listo-texto', fin === 'evento' ? 'Este fue tu pase para la Clausura de Posgrados 2027.'
+      texto('listo-texto', fin === 'evento' ? 'Este fue tu pase para la Ceremonia de Graduación 2027.'
         : (personas === 1 ? 'Tu pase es para 1 persona.' : 'Tu pase es para ' + personas + ' personas.')
-          + (sinCodigo() ? ' Tu código QR está en el celular o la computadora donde te registraste. Si ya no lo tienes, en la entrada te buscamos por tu nombre.' : ' Guárdalo y muéstralo en la entrada.'));
+          + (sinCodigo() ? ' Tu código QR está en el celular o la computadora donde te registraste. Si ya no lo tienes, en la entrada te buscamos por tu nombre.' : (enlacePase() ? ' Agrégalo a tu Wallet y muéstralo en la entrada.' : ' Muéstralo en la entrada. Si cierras la página, vuelve a buscar tu matrícula aquí.')));
       const url = enlacePase();
       $('wallet').hidden = $('wallet-nota').hidden = !url || fin === 'evento';
-      if (url) $('wallet').href = url;
-      $('guardar-pase').hidden = sinCodigo();
-      $('guardar-pase').classList.toggle('boton--claro', !!url);
-      $('guardar-pase').classList.toggle('boton--marino', !url);
+      if (url) {
+        $('wallet-apple').href = url + '?wallet=apple';
+        $('wallet-google').href = url + '?wallet=google';
+        $('wallet-web').href = url;
+      }
     }
 
     // Pase
     texto('pass-name', p ? p.name : 'Tu nombre aquí');
-    if (p && $('me-access').checked) $('pass-name').append(' ', signo('Lugar accesible'));
+    if (p && $('me-access').checked) $('pass-name').append(' ', signo('Requiere asistencia'));
     texto('pass-prog', p ? p.prog : 'Tu programa de posgrado');
     texto('pass-people', personas);
     const names = activeGuests().filter((g) => g.name.value.trim());
     $('pass-guests').hidden = names.length === 0 && !state.ajeno || state.companions === 0;
     if (state.ajeno) texto('pass-guests', conCuantos());
     else $('pass-guests').replaceChildren('Con ', ...names.flatMap((g, i) => [
-      i ? ', ' : '', g.access.checked ? signo('Lugar accesible:') : '', g.name.value.trim()
+      i ? ', ' : '', g.access.checked ? signo('Requiere asistencia:') : '', g.name.value.trim()
     ]));
     $('pass-access').hidden = !anyAccess();
     $('pase').classList.toggle('es-listo', state.confirmed);
-    $('sello').toggleAttribute('hidden', !state.confirmed);
     const qt = $('qr-texto');
     if (state.confirmed && p) {
       const b = document.createElement('strong');
@@ -609,7 +611,7 @@
     [[10.6, 27.4, 5.6, 8, -24], [23.6, 15.8, 6, 9, -8], [40.4, 15.8, 6, 9, 8], [53.4, 27.4, 5.6, 8, 24]].forEach(([x, y, a, b, r]) => {
       const dedo = new Path2D(); dedo.ellipse(x, y, a, b, r * Math.PI / 180, 0, Math.PI * 2); huella.addPath(dedo);
     });
-    const colores = ['#FCBF00', '#E0246E', '#12A594', '#2A30C0', '#F6A000'];
+    const colores = ['#FCBF00', '#19B5B0', '#FFE27A', '#2A30C0', '#5B8CFF'];
     const piezas = Array.from({ length: 110 }, (_, i) => ({
       x: innerWidth / 2 + (Math.random() - 0.5) * innerWidth * 0.5, y: innerHeight * 0.62,
       vx: (Math.random() - 0.5) * 17, vy: -10 - Math.random() * 15, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.24,
@@ -633,87 +635,6 @@
     })(t0);
   }
 
-  // ---------- Guardar el pase como imagen ----------
-  const cargarImagen = (src) => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
-  async function imagenDelPase() {
-    const W = 1080, H = 1800, M = 90;
-    const [logo, brocado, serpiente, accesible] = await Promise.all(['assets/logo-secim.png', 'assets/brocado.svg', 'assets/serpiente.png', 'assets/accesible.svg'].map(cargarImagen));
-    await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Archivo'), document.fonts.load('400 40px Archivo')]);
-    const c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    const g = c.getContext('2d');
-    // Escribe con saltos de línea y devuelve la altura siguiente; SIGNO dibuja el símbolo de accesibilidad
-    const SIGNO = '\u267F';
-    const escribir = (t, y, fuente, color, alto) => {
-      g.font = fuente; g.fillStyle = color;
-      const px = +fuente.match(/(\d+)px/)[1], espacio = g.measureText(' ').width;
-      let x = M;
-      for (const w of String(t).split(' ')) {
-        const ancho = w === SIGNO ? px * 1.06 : g.measureText(w).width;
-        if (x > M && x + ancho > W - M) { x = M; y += alto; }
-        if (w === SIGNO) g.drawImage(accesible, x, y - px * 0.9, ancho, ancho);
-        else g.fillText(w, x, y);
-        x += ancho + espacio;
-      }
-      return y + alto;
-    };
-    g.fillStyle = '#000054'; g.fillRect(0, 0, W, H);
-    g.globalAlpha = 0.13; g.drawImage(serpiente, 700, 420, 470, 791); g.globalAlpha = 1;
-    g.drawImage(logo, M, 70, 234, 140);
-    g.font = '700 40px Archivo'; g.fillStyle = '#FCBF00'; g.textAlign = 'right';
-    g.fillText('Pase de acceso', W - M, 155); g.textAlign = 'left';
-    g.fillStyle = '#000038'; g.fillRect(0, 260, W, 108);
-    for (let x = -108; x < W; x += 216) g.drawImage(brocado, x, 260, 216, 108);
-    let y = escribir('Se gradúa', 450, '400 36px Archivo', '#D3D6F7', 88);
-    y = escribir(state.person.name.toUpperCase() + ($('me-access').checked ? ' ' + SIGNO : ''), y + 6, '400 84px Anton', '#FFFFFF', 98);
-    y = escribir(state.person.prog, y - 20, '400 36px Archivo', '#D3D6F7', 48) + 24;
-    const datos = [['Fecha', '16 may 2027'], C.horaRegistro && ['Llegada', C.horaRegistro], C.horaInicio && ['Inicio', C.horaInicio], ['Salón', 'Yaxchilán'], ['Personas', String(1 + state.companions)]].filter(Boolean);
-    const hueco = datos.length > 3 ? 34 : 64, minimo = datos.length > 3 ? 100 : 130;
-    let x = M;
-    datos.forEach(([a, b]) => {
-      g.font = '400 32px Archivo'; g.fillStyle = '#D3D6F7'; g.fillText(a, x, y);
-      g.font = '700 42px Archivo'; g.fillStyle = '#FFFFFF'; g.fillText(b, x, y + 50);
-      x += Math.max(g.measureText(b).width, minimo) + hueco;
-    });
-    y += 124;
-    const names = activeGuests().filter((a) => a.name.value.trim()).map((a) => (a.access.checked ? SIGNO + ' ' : '') + a.name.value.trim());
-    if (state.ajeno && state.companions) escribir(conCuantos(), y, '400 36px Archivo', '#FFFFFF', 48);
-    else if (names.length) y = escribir('Con ' + names.join(', '), y, '400 36px Archivo', '#FFFFFF', 48);
-    if (anyAccess()) escribir(SIGNO + ' Con lugar accesible', y + 14, '700 36px Archivo', '#FCBF00', 48);
-    const base = 1290;
-    g.fillStyle = '#FFFFFF'; g.fillRect(0, base, W, H - base);
-    g.fillStyle = '#000054';
-    for (const bx of [0, W]) { g.beginPath(); g.arc(bx, base, 36, 0, Math.PI * 2); g.fill(); }
-    for (let d = 70; d < W - 60; d += 26) { g.beginPath(); g.arc(d, base, 5, 0, Math.PI * 2); g.fillStyle = '#C3C5E2'; g.fill(); }
-    const q = matrizQr(), n = q.getModuleCount(), lado = Math.floor(380 / n);
-    g.fillStyle = '#000054';
-    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(M + k * lado, base + 65 + r * lado, lado, lado);
-    const tx = M + n * lado + 56;
-    g.font = '700 42px Archivo'; g.fillStyle = '#08083F'; g.fillText(state.person.mat, tx, base + 190);
-    g.font = '400 34px Archivo'; g.fillStyle = '#45467A';
-    ['Muéstralo en la entrada.', 'Centro de Convenciones,', 'Tuxtla Gutiérrez'].forEach((t, i) => g.fillText(t, tx, base + 250 + i * 48));
-    if (C.prueba) { g.font = '700 34px Archivo'; g.fillStyle = '#E0246E'; g.fillText('PASE DE PRUEBA', tx, base + 410); }
-    return new Promise((ok) => c.toBlob(ok, 'image/png'));
-  }
-  $('guardar-pase').addEventListener('click', async () => {
-    const b = $('guardar-pase');
-    b.disabled = true;
-    try {
-      const blob = await imagenDelPase();
-      const nombre = 'pase-clausura-secim-' + state.person.mat + '.png';
-      const archivo = new File([blob], nombre, { type: 'image/png' });
-      // En el celular abre el menú para guardarlo en Fotos o mandarlo por WhatsApp
-      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [archivo] })) {
-        await navigator.share({ files: [archivo], title: 'Mi pase de la clausura' }).catch(() => {});
-      } else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = nombre; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      }
-    } catch (e) { texto('listo-texto', 'No pudimos crear la imagen. Toma una captura de pantalla de tu pase.'); }
-    b.disabled = false;
-  });
-
   // El pase se inclina con el cursor
   if (!quieto && matchMedia('(hover: hover)').matches) {
     const pase = $('pase');
@@ -736,9 +657,9 @@
 
   // ---------- Calendario: con hora si ya está confirmada; si no, como evento de todo el día ----------
   const EVENTO = {
-    titulo: 'Clausura de Posgrados SECIM 2027',
-    lugar: 'Salón Yaxchilán, Centro de Convenciones Polyforum Chiapas, Tuxtla Gutiérrez, Chiapas',
-    detalle: 'Ceremonia de clausura de posgrados de la Universidad SECIM. Lleva tu pase con código QR.'
+    titulo: 'Ceremonia de Graduación · Universidad SECIM 2027',
+    lugar: 'Salón Palenque, Centro de Convenciones Polyforum Chiapas, Tuxtla Gutiérrez, Chiapas',
+    detalle: 'Ceremonia de graduación de la Universidad SECIM. Recepción de graduados a las 9 a. m.; inicio del programa a las 10 a. m. Lleva tu pase con código QR.'
   };
   const utc = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const dia = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' }).replace(/-/g, '');
@@ -747,8 +668,8 @@
   if (C.horaRegistro) EVENTO.detalle += ' Registro y llegada: ' + C.horaRegistro + '.';
   const icsEsc = (s) => s.replace(/[\\;,]/g, (c) => '\\' + c);
   const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Universidad SECIM//Clausura 2027//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT', 'UID:clausura-posgrados-2027@secim', 'DTSTAMP:' + utc(Date.now()),
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Universidad SECIM//Graduacion 2027//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', 'UID:graduacion-2027@secim', 'DTSTAMP:' + utc(Date.now()),
     'DTSTART' + tipo + ':' + desde, 'DTEND' + tipo + ':' + hasta,
     'SUMMARY:' + icsEsc(EVENTO.titulo), 'LOCATION:' + icsEsc(EVENTO.lugar), 'DESCRIPTION:' + icsEsc(EVENTO.detalle),
     'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(EVENTO.titulo), 'END:VALARM',

@@ -1,10 +1,10 @@
-// Datos de la clausura. Todo lo que falta por definir se llena aquí; lo que está vacío no se muestra en la página.
+// Datos de la ceremonia de graduación. Todo lo que falta por definir se llena aquí; lo que está vacío no se muestra en la página.
 window.SECIM = {
   // Día y hora de inicio (los usa el contador). Mientras las horas estén vacías, la página solo muestra el día.
   inicio: '2027-05-16T10:00:00-06:00',
   duracionHoras: 3,
-  horaRegistro: '',                   // hora de llegada, ej. '9:00 h'
-  horaInicio: '',                     // inicio del evento, ej. '10:00 h'
+  horaRegistro: '9\u00a0a.\u00a0m.',   // recepción de graduados
+  horaInicio: '10\u00a0a.\u00a0m.',    // inicio del programa
   fechaLimite: '',                    // último día para confirmar, ej. '2027-04-30'. Al pasar, el registro se cierra solo.
   matriculaEjemplo: 'RENAPS-0000',    // formato que se muestra en el campo de la matrícula
 
@@ -13,10 +13,8 @@ window.SECIM = {
   redes: { texto: 'Facebook de SECIM', enlace: 'https://www.facebook.com/share/1HYeBgmsG2/' },
 
   // Itinerario
-  horarios: ['', '', '', '', '', ''], // recepción, entrada cultural, ceremonia, entrega, foto, comida
+  horarios: ['', 'Inicio del programa: 10\u00a0a.\u00a0m.', '', '', ''], // recepción (vacío = horaRegistro), entrada cultural, ceremonia, entrega, foto
   artista: { nombre: '', foto: '', texto: '' }, // invitado de la entrada cultural: foto en vertical y trayectoria
-  ordenDelDia: [],                    // ej. ['10:00 Honores a la bandera', '10:10 Mensaje de la rectoría']
-  comida: [],                         // negocios invitados, ej. [{ nombre: 'Nombre', que: 'Tacos y aguas frescas' }]
 
   // Sede
   sedeMapa: '',                       // ubicación exacta, ej. '16.7530,-93.1390'. Vacía = se busca por nombre.

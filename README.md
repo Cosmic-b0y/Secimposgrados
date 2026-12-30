@@ -1,6 +1,6 @@
-# Clausura de Posgrados SECIM 2027
+# Ceremonia de Graduación SECIM 2027
 
-Sitio web para la ceremonia de Clausura de Posgrados SECIM 2027: confirmación de asistencia con pase y QR, programa, sede, recomendaciones de viaje y cámara desechable.
+Sitio web para la Ceremonia de Graduación de la Universidad SECIM 2027: confirmación de asistencia con pase y QR, programa, sede, recomendaciones de viaje y cámara desechable.
 
 ## Tecnologías
 
@@ -24,11 +24,11 @@ HTML · CSS · JavaScript · Supabase. No necesita compilarse.
 | `fechaLimite` | Se anuncia en el registro y en las dudas. Al pasar ese día, el registro se cierra solo y cada quien puede seguir viendo su pase. |
 | `matriculaEjemplo` | El formato que se muestra en el campo de la matrícula. |
 | `whatsapp` | A dónde llegan los mensajes de cambios, lugares adicionales y dudas. |
-| `horarios`, `ordenDelDia`, `artista`, `comida` | El detalle de cada momento del itinerario. |
+| `horarios`, `artista` | El detalle de cada momento del itinerario. |
 | `sedeMapa`, `videoRecinto` | El punto exacto del mapa y el video del recinto (archivo MP4 o YouTube). |
 | `portada` | La imagen que entregue el área de diseño. Vacía, se usa la portada provisional. |
 | `redes` | El enlace del pie. |
-| `lealitPase` | Enciende el botón «Agregar a mi Wallet» y hace que el QR del pase lo lea el personal con Lealit. Ver [Conexión con Lealit](#conexión-con-lealit). |
+| `lealitPase` | Enciende los botones de Apple Wallet y Google Wallet y hace que el QR del pase lo lea el personal con Lealit. Ver [Conexión con Lealit](#conexión-con-lealit). |
 | `camara` | `true` enciende la cámara de los invitados, el álbum y su parte del aviso de privacidad. |
 
 ## Reglas del registro
@@ -45,9 +45,9 @@ La fecha límite va en dos lugares: `fechaLimite` en `config.js` (lo que se ve) 
 
 ## Conexión con Lealit
 
-Al terminar el registro, la persona abre su pase en Lealit y lo guarda en Apple Wallet o Google Wallet. En la entrada, el personal escanea ese mismo QR y ve quién llega, con quién viene y quién necesita lugar accesible.
+Al terminar el registro, la persona toca el botón de su Wallet y su pase se abre ahí mismo, listo para agregarse. No hay que guardar ninguna imagen. Quien no usa Wallet abre su pase en «Ver mi pase sin Wallet». En la entrada, el personal escanea ese mismo QR y ve quién llega, con quién viene y quién requiere asistencia.
 
-**Qué recibe Lealit:** el nombre de cada persona, quién es acompañante de quién y quién necesita lugar accesible. No recibe la matrícula ni el posgrado. El QR lleva una clave al azar, sin datos de la persona.
+**Qué recibe Lealit:** el nombre de cada persona, quién es acompañante de quién y quién requiere asistencia. No recibe la matrícula ni el posgrado. El QR lleva una clave al azar, sin datos de la persona.
 
 Se conecta una sola vez, en este orden:
 
@@ -85,4 +85,4 @@ Matrículas de ejemplo: `RENAPS-0142` (Ana), `RENAPS-0217` (Luis) y `RENAPS-0309
 
 ## Créditos de las fotos
 
-*Sima de las Cotorras* (CC BY-SA 3.0) y *Las chiapanecas* (CC BY-SA 4.0) vienen de Wikimedia Commons. Su licencia pide conservar el crédito que está en el pie de la página.
+*Búho en el ZooMAT* (CC BY-SA 4.0), *Catedral de San Cristóbal* (CC BY-SA 3.0), *Sima de las Cotorras* (CC BY-SA 3.0) y *Las chiapanecas* (CC BY-SA 4.0) vienen de Wikimedia Commons. Su licencia pide conservar el crédito que está en el pie de la página.
