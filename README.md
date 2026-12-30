@@ -60,6 +60,10 @@ El secreto no va en `config.js` ni en ningún archivo de esta página: cualquier
 
 Si alguien se registró en otro equipo, la página no le muestra su QR, para no entregar el pase a quien solo conoce una matrícula. En la entrada lo buscan por su nombre.
 
+## Publicar en Render
+
+`render.yaml` ya trae la configuración. En Render: **New > Blueprint**, elige este repositorio y la rama, y **Apply**. Publica solo las páginas y `assets/`; el README y `supabase/` quedan fuera. Después, cada cambio que llegue a esa rama se publica solo.
+
 ## Cómo verlo
 
 Sírvelo con cualquier servidor estático:

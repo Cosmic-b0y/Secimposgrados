@@ -1,0 +1,17 @@
+# Publicación en Render (sitio estático). Se publica solo lo que ve el público: no el README ni supabase/.
+services:
+  - type: web
+    name: graduacion-secim
+    runtime: static
+    buildCommand: rm -rf publico && mkdir publico && cp *.html *.css *.js publico/ && cp -r assets publico/
+    staticPublishPath: ./publico
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

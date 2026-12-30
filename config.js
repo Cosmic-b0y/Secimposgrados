@@ -36,13 +36,15 @@ window.SECIM = {
 
   // Lealit: dirección de los pases (la da Lealit > Negocios > SECIM > Registro en otra página). Termina en diagonal.
   // Vacía = sin botón de Wallet y el QR lleva la matrícula.
-  lealitPase: ''                      // ej. 'https://tarjeta.lealit.com/p/secim/'
+  lealitPase: 'https://tarjeta.lealit.com/p/secim/'
 };
 
 // En la computadora (localhost o archivo abierto directo) se usan datos de ejemplo para no tocar la base real.
 // Para probar con la base de datos de verdad: ?db
 window.SECIM.local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
 window.SECIM.prueba = window.SECIM.local && !new URLSearchParams(location.search).has('db');
+// Con datos de ejemplo no hay pases de verdad: sin botones de Wallet
+if (window.SECIM.prueba) window.SECIM.lealitPase = '';
 // Para probar el registro junto con Lealit, los dos en esta computadora: ?lealit
 if (window.SECIM.prueba && new URLSearchParams(location.search).has('lealit')) {
   Object.assign(window.SECIM, {
