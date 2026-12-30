@@ -8,8 +8,8 @@ window.SECIM = {
   fechaLimite: '',                    // último día para confirmar, ej. '2027-04-30'. Al pasar, el registro se cierra solo.
   matriculaEjemplo: 'RENAPS-0000',    // formato que se muestra en el campo de la matrícula
 
-  // Contacto. WhatsApp con lada de país y sin espacios (es el que aparece en secim.edu.mx). Vacío = se ofrece llamar.
-  whatsapp: '529612725497',
+  // Contacto. WhatsApp con lada de país y sin espacios. Vacío = se ofrece llamar.
+  whatsapp: '5219617019579',
   redes: { texto: 'Facebook de SECIM', enlace: 'https://www.facebook.com/share/1HYeBgmsG2/' },
 
   // Itinerario

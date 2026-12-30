@@ -243,7 +243,7 @@
     state.searched = !!avisar || limpia(q).length >= LARGO;
     $('not-found').textContent = fallo
       ? 'No pudimos conectar para buscar tu matrícula. Revisa tu conexión e inténtalo de nuevo.'
-      : 'No encontramos esa matrícula. Revisa que esté completa. Si sigue sin aparecer, llama a SECIM al 961 272 5497.';
+      : 'No encontramos esa matrícula. Revisa que esté completa. Si sigue sin aparecer, llama a SECIM al 961 701 9579.';
     render();
     if (person && person.personas) avisarYaRegistrado();
   }
